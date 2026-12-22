@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi: Menggantikan & Serah Terima</title>
+<meta name="claude:search" content="Game edukasi seret dan lepas dengan tantangan waktu untuk pelatihan LMS. Pemain berperan sebagai Senior Clerk yang membagi tugas, menentukan siapa yang menggantikan, dan membuat serah terima. Tampilan gelap bernuansa neon untuk Gen Z, lengkap dengan skor, lencana, dan hasil akhir.">
+<style>
+:root{--bg:#0e0a26;--card:#1b1442;--p:#8b5cf6;--c:#22d3ee;--l:#a3e635;--k:#f472b6;--y:#fde047;--t:#f5f3ff;--m:#b9b2e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{height:100%;overflow:hidden}
+body{margin:0;height:100vh;max-height:600px;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,'Segoe UI',Roboto,sans-serif;color:var(--t);line-height:1.45;overflow-x:hidden;background:radial-gradient(circle at 15% 8%,#6d28d94d,transparent 40%),radial-gradient(circle at 88% 92%,#0e749066,transparent 42%),repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 14px),var(--bg)}
+.scr{display:none;max-width:880px;margin:0 auto;padding:16px}.scr.on{display:block}
+.box{background:var(--card);border:1px solid #ffffff1c;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px #0006}
+h1{font-size:clamp(26px,6vw,42px);margin:6px 0;line-height:1.1;background:linear-gradient(90deg,var(--l),var(--c),var(--k));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2,h3,h4{margin:0 0 6px}.mut{color:var(--m);font-size:14px}.ctr{text-align:center}
+.btn{border:0;border-radius:14px;padding:13px 22px;font-weight:800;font-size:16px;color:#14082e;background:linear-gradient(90deg,var(--l),var(--c));cursor:pointer;box-shadow:0 4px 0 #0008}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0008}
+.btn.sm{padding:8px 12px;font-size:13px;background:#ffffff1f;color:var(--t);box-shadow:none}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid var(--p);background:#120c33;color:var(--t);font-size:16px;margin:10px 0}
+.tag{display:inline-block;background:var(--k);color:#2a0a1c;font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.foot{margin-top:24px;text-align:center;color:var(--m);font-size:13px}
+ul.r{padding-left:20px;margin:6px 0}ul.r li{margin:6px 0}
+.hook{border-left:5px solid var(--y);background:#fde04718}
+.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pill{background:#ffffff14;border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.tm.warn{color:var(--k);animation:pl .6s infinite alternate}@keyframes pl{to{transform:scale(1.1)}}
+.pb{height:16px;background:#ffffff1a;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--c),var(--l));transition:width .4s}
+.mk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;background:#ffffff10;min-height:42px}
+.fb.ok{background:#a3e63526;border:1px solid var(--l)}.fb.no{background:#f472b626;border:1px solid var(--k)}
+.tray{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;margin-bottom:14px}
+.cd{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#2a1f66;border:2px solid var(--p);border-left-width:7px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;flex:1 1 220px;max-width:100%}
+.cd.sel{outline:3px solid var(--y)}.cd.drag{opacity:.35}.cd.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) rotate(3deg);width:240px;max-width:70vw;flex:none;box-shadow:0 10px 30px #000a}
+.zs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.zone{border:2px dashed var(--c);border-radius:14px;padding:10px;min-height:100px;background:#ffffff08}
+.zone.over{background:#22d3ee33;border-style:solid}
+.zone h4{font-size:15px;color:var(--c)}.zone small{display:block;color:var(--m);margin-bottom:8px}
+.chip{background:#a3e63522;border:1px solid var(--l);border-radius:8px;padding:6px 8px;font-size:13px;margin-top:6px}
+.ring{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center}
+.ring b{width:114px;height:114px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:34px}
+.ind{margin:10px 0;font-size:14px}.ind .pb{height:12px;margin:4px 0 0}
+.bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.b{background:#ffffff0f;border-radius:12px;padding:10px;font-size:13px;opacity:.35;filter:grayscale(1)}.b.on{opacity:1;filter:none;border:1px solid var(--y)}
+details{background:#ffffff0c;border-radius:12px;padding:10px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.li{font-size:13px;margin:8px 0;padding-left:8px;border-left:4px solid var(--k)}.li.ok{border-color:var(--l)}
+.q{font-size:18px;font-weight:800;text-align:center;color:var(--y);margin:10px 0}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:120;background:var(--y);color:#2a2000;font-weight:800;padding:10px 16px;border-radius:99px;display:none;max-width:92vw;text-align:center}
+
+/* ===== LATAR ===== */
+html{background:#0a0620}
+body{height:100vh;max-height:600px;background:none}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#0a0620 0%,#1a0f45 55%,#3b1361 100%)}
+#bg *{position:absolute;display:block}
+.au{width:70vmax;height:70vmax;border-radius:50%;opacity:.55;animation:au 16s ease-in-out infinite alternate}
+.a1{left:-30vmax;top:-30vmax;background:radial-gradient(closest-side,#7c3aed,transparent)}
+.a2{right:-35vmax;top:5%;background:radial-gradient(closest-side,#0891b2,transparent);animation-delay:-6s}
+.a3{left:10%;bottom:-45vmax;background:radial-gradient(closest-side,#db2777,transparent);animation-delay:-11s}
+@keyframes au{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+.stars{inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#a5f3fc,transparent),radial-gradient(2px 2px at 160px 70px,#fbcfe8,transparent);background-size:190px 170px;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:.8}}
+.grid{left:-50%;right:-50%;bottom:0;height:42%;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;background-image:linear-gradient(#22d3ee66 2px,transparent 2px),linear-gradient(90deg,#f472b666 2px,transparent 2px);background-size:48px 48px;animation:gr 2.4s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+@keyframes gr{to{background-position:0 48px,0 0}}
+.doc{bottom:-90px;width:46px;height:60px;border-radius:7px;border:2px solid #a5f3fc;opacity:.28;background:repeating-linear-gradient(transparent 0 9px,#a5f3fc 9px 11px) 8px 8px/28px 44px no-repeat;animation:up 22s linear infinite}
+.doc:nth-of-type(odd){border-color:#f9a8d4}
+.d1{left:5%}.d2{left:19%;animation-delay:-9s;animation-duration:29s}.d3{left:78%;animation-delay:-4s}.d4{left:91%;animation-delay:-15s;animation-duration:26s}.d5{left:62%;animation-delay:-19s;animation-duration:33s}
+@keyframes up{to{transform:translateY(-120vh) rotate(200deg)}}
+.box{background:linear-gradient(160deg,#2a1d63e6,#150f38eb);border-color:#a78bfa59;box-shadow:0 10px 34px #0008,inset 0 1px 0 #ffffff1f}
+#s0 .box{padding:28px 18px;border:2px solid transparent;background:linear-gradient(160deg,#2a1d63f2,#150f38f2) padding-box,linear-gradient(130deg,#a3e635,#22d3ee,#f472b6) border-box}
+.cd{background:linear-gradient(135deg,#372a80,#251a5c);box-shadow:0 4px 12px #0005}
+.zone{background:#0d0930b3}
+.foot{text-shadow:0 1px 4px #000}
+@media (prefers-reduced-motion:reduce){#bg *{animation:none}.doc{display:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><i class="stars"></i><i class="grid"></i><i class="doc d1"></i><i class="doc d2"></i><i class="doc d3"></i><i class="doc d4"></i><i class="doc d5"></i></div>
+
+<section id="s0" class="scr on">
+  <div class="box ctr" style="margin-top:20px">
+    
+    <h1>MISI:<br>MENGGANTIKAN &amp; SERAH TERIMA</h1>
+    <p style="font-size:17px">"Pastikan Operasional Tetap Berjalan, Jangan Biarkan Semua Bergantung Padamu!"</p>
+    <p class="mut">Kamu adalah Senior Clerk. Pemimpin sibuk, satu anggota tim mendadak absen, dan pekerjaan PB serta administrasi terus menumpuk...</p>
+    <input id="nm" maxlength="30" placeholder="Ketik namamu di sini" autocomplete="off">
+    <div id="err" class="mut" style="color:var(--k);min-height:20px"></div>
+    <button class="btn" id="go1">Masuk ke Briefing ➜</button>
+  </div>
+  <div class="foot">Education &amp; Training Dept. © 2026</div>
+</section>
+
+<section id="s1" class="scr">
+  <div class="box">
+    <h2>Halo, <span id="hi"></span>! 👋</h2>
+    <p class="mut">Pengarahan Misi untuk Senior Clerk</p>
+    <div class="box hook"><b>🔍 Kenapa kamu harus main?</b><br>Satu orang izin sakit, dan tiba-tiba satu divisi macet. Siapa yang salah? Bukan yang absen. Penyebabnya adalah semua "beban" (tugas) menumpuk pada satu orang. Temukan cara agar operasional tetap jalan walau kamu atau timmu tidak ada!</div>
+    <h3>🎯 Misi Utama</h3>
+    <p>Buktikan bahwa Senior Clerk yang kompeten bukan orang yang mengerjakan semuanya sendiri, tetapi yang memastikan semua pekerjaan tetap berjalan lewat pembagian tugas, penggantian, dan serah terima yang efektif.</p>
+    <h3>📜 Peraturan Permainan</h3>
+    <ul class="r">
+      <li><b>4 tahap:</b> Tingkat 1 Sumbatan, Tingkat 2 Orang yang Tepat, Tingkat 3A Menggantikan, Tingkat 3B Serah Terima.</li>
+      <li><b>Seret &amp; lepas</b> kartu ke kotak yang tepat. Di HP, kamu juga bisa <b>ketuk kartu</b> lalu <b>ketuk kotak</b> tujuan.</li>
+      <li>Tiap tahap punya <b>batas waktu</b>. Selesai lebih cepat berarti bonus poin.</li>
+      <li>Benar pertama kali <b>+10</b>. Salah menempatkan <b>−5</b>. Pekerjaan tanpa PIC saat waktu habis <b>−8 per kartu</b>.</li>
+      <li>Tombol <b>Petunjuk</b> tersedia di tiap tahap. Kumpulkan lencana dan capai predikat tertinggi!</li>
+    </ul>
+    <div class="ctr" style="margin-top:14px"><button class="btn" id="go2">🚀 Saya Siap, Mulai Misi!</button></div>
+  </div>
+  <div class="foot">Education &amp; Training Dept. © 2026</div>
+</section>
+
+<section id="s2" class="scr">
+  <div class="box">
+    <div class="hd">
+      <span class="pill" id="hn"></span>
+      <span class="pill">⭐ <span id="sc">0</span></span>
+      <span class="pill tm" id="tm">⏱ 00</span>
+      <button class="btn sm" id="mu">🔊 Musik</button>
+    </div>
+    <div class="pb"><i id="pf"></i></div>
+    <div class="mut">Progres misi: <b id="pp">0%</b></div>
+  </div>
+  <div class="box" id="intro">
+    <span class="tag" id="iTag"></span>
+    <h2 id="iTitle" style="margin-top:8px"></h2>
+    <p id="iSum" class="mut"></p>
+    <p id="iStory"></p>
+    <div class="ctr"><button class="btn" id="goS">▶ Mulai Tahap</button></div>
+  </div>
+  <div id="board" hidden>
+    <div class="box">
+      <div class="mk" id="mk"></div>
+      <div id="story" class="mut"></div>
+      <button class="btn sm" id="hb" style="margin-top:8px">💡 Petunjuk</button>
+      <div id="hint" class="mut" style="margin-top:6px;color:var(--y)" hidden></div>
+      <div id="fb" class="fb">Seret kartu ke kotak yang tepat.</div>
+      <div class="tray" id="tray"></div>
+      <div class="zs" id="zs"></div>
+    </div>
+  </div>
+  <div class="foot">Education &amp; Training Dept. © 2026</div>
+</section>
+
+<section id="s3" class="scr">
+  <div class="box ctr">
+    <span class="tag">HASIL MISI</span>
+    <h2 id="rName" style="margin-top:8px"></h2>
+    <div class="ring" id="ring"><b id="rPct"></b></div>
+    <h1 id="rPred" style="font-size:clamp(24px,6vw,36px)"></h1>
+    <p id="rMsg"></p>
+    <p class="pill" style="display:inline-block">⭐ Total skor: <span id="rSc"></span> (bonus kecepatan: <span id="rBn"></span>)</p>
+  </div>
+  <div class="box"><h3>📊 Indikator Kinerja</h3><div id="rInd"></div></div>
+  <div class="box"><h3>🏅 Lencana</h3><div class="bd" id="rBd"></div></div>
+  <div class="box ctr"><button class="btn" id="toFb">📝 Lihat Umpan Balik Jawaban</button></div>
+  <div class="box">
+    <div class="q">"Pemimpin yang Baik Tidak Mengerjakan Semuanya. Pemimpin yang Baik Memastikan Semuanya Selesai."</div>
+    <p>Pemimpin yang efektif tidak mengambil alih semua pekerjaan. Ia membangun sistem pembagian tanggung jawab, menyiapkan penggantian, dan memastikan serah terima berjalan baik. Ingat Oncken &amp; Wass: setiap tugas punya pemilik, dan setiap "beban" harus kembali ke pemilik yang tepat. <b>Ketika satu orang tidak tersedia, operasional tidak boleh ikut berhenti.</b></p>
+    <div class="ctr"><button class="btn" id="again">🔄 Main Lagi</button></div>
+  </div>
+  <div class="foot">Education &amp; Training Dept. © 2026</div>
+</section>
+
+<section id="s4" class="scr">
+  <div class="box">
+    <span class="tag">UMPAN BALIK</span>
+    <h2 style="margin-top:8px">📝 Umpan Balik Jawaban</h2>
+    <p class="mut">Buka tiap tingkat untuk melihat jawabanmu (✅ benar, ❌ belum tepat) beserta penjelasannya.</p>
+    <div id="rLog"></div>
+    <div class="ctr" style="margin-top:12px"><button class="btn" id="bkR">⬅ Kembali ke Hasil</button></div>
+  </div>
+  <div class="foot">Education &amp; Training Dept. © 2026</div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const TOTAL=24;
+/* ===== DATA ===== */
+const S=[
+{lv:1,tag:'MEMAHAMI MASALAH',name:'LEHER BOTOL',time:75,
+ story:'Pemimpin mengambil alih hampir semua pekerjaan, dan antrean PB serta administrasi menggunung. Pilah mana yang harus dikerjakan sendiri, didelegasikan, atau dikoordinasikan. Hati-hati: yang terasa penting atau mendesak belum tentu harus kamu pegang.',
+ hint:'Jangan terpaku pada kata "mendesak" atau "prioritas". Tanyakan: siapa yang punya wewenang, dan apakah perlu kesepakatan pihak lain?',
+ zones:[['self','🧑‍💼 Kerjakan Sendiri','Tanggung jawab melekat padamu'],['del','🤝 Delegasikan','Bisa dikerjakan staf'],['co','🔗 Koordinasi','Perlu disepakati dengan pihak lain']],
+ cards:[['Menentukan siapa menggantikan siapa di dalam timmu','self','Perencanaan penggantian adalah tanggung jawab Sr. Clerk. Meski menyangkut banyak orang, keputusannya ada padamu.'],
+ ['Memutuskan urutan kerja saat dua tugas tim bertabrakan','self','Mengatur prioritas tim adalah fungsi pengelolaan Sr. Clerk.'],
+ ['Meninjau hasil delegasi berisiko tinggi sebelum diteruskan','self','Tugas bisa didelegasikan, tetapi akuntabilitas atas hasilnya tetap padamu.'],
+ ['Memasukkan data PB mendesak yang sudah ada SOP-nya','del','Mendesak bukan berarti harus kamu kerjakan. Ada SOP, jadi bisa didelegasikan.'],
+ ['Menagih kelengkapan dokumen memakai daftar periksa baku','del','Menghubungi orang lain belum tentu koordinasi tingkatmu. Ini tindak lanjut rutin yang baku.'],
+ ['Menyiapkan draf daftar prioritas PB dari format baku','del','Menyusun draf bisa didelegasikan. Keputusan akhirnya tetap padamu.'],
+ ['Menetapkan batas waktu setor data bersama bagian lain','co','Batas waktu lintas bagian tidak bisa diputuskan sepihak.'],
+ ['Mengubah SOP PB yang selama ini kamu jalankan sendiri','co','Walau kamu pelaksananya, perubahan SOP perlu persetujuan dan sosialisasi.']]},
+{lv:2,tag:'PEMBAGIAN TUGAS',name:'ORANG YANG TEPAT',time:90,
+ story:'Pemimpin sedang padat rapat, anggota baru belum menguasai semua pekerjaan, dan antrean terus bertambah. Pasangkan tiap tugas dengan orang yang paling pas. Lihat tingkat kesulitan dan wewenangnya, bukan sekadar kata kuncinya.',
+ hint:'Mendesak tidak selalu sulit, dan berkas yang rapi tidak selalu aman. Siapa orang dengan kemampuan secukupnya untuk tugas itu?',
+ zones:[['ld','Dian • Pemimpin','Jadwal padat, pemegang wewenang'],['rn','Rani • Staf Senior PB','Analisis dan verifikasi PB'],['by','Bayu • Anggota Baru','Entri dan draf ber-SOP'],['sn','Sinta • Staf Administrasi','Arsip dan laporan']],
+ cards:[['Menelusuri selisih PB yang sudah dua kali gagal dicocokkan','rn','Perlu analisis mendalam, sehingga butuh pengalaman PB Rani.'],
+ ['Memverifikasi PB bernilai besar yang berkasnya tampak rapi','rn','Rapi belum tentu benar. Verifikasi nilai besar butuh keahlian PB, bukan sekadar ketelitian arsip.'],
+ ['Memasukkan 20 baris PB mendesak sesuai SOP bergambar','by','Mendesak tetapi sederhana. Simpan kapasitas Rani untuk pekerjaan yang sulit.'],
+ ['Membuat draf PB standar dari templat untuk dicek ulang','by','Ada templat dan pemeriksaan ulang, jadi aman untuk anggota baru.'],
+ ['Mengarsipkan berkas PB yang selesai sesuai indeks','sn','Berlabel PB, tetapi intinya pekerjaan arsip.'],
+ ['Menyusun laporan status PB untuk Pemimpin dari data final','sn','Pembaca laporannya Pemimpin, tetapi penyusunannya pekerjaan administrasi.'],
+ ['Menyetujui pembelian di luar prosedur yang disarankan Rani','ld','Rani boleh memberi saran, tetapi persetujuan pengecualian adalah wewenang Pemimpin.']]},
+{lv:3,tag:'PERENCANAAN MENGGANTIKAN',name:'MENGGANTIKAN DAN SERAH TERIMA (A)',time:60,
+ story:'Alarm! Rani mendadak absen dan belum tahu kapan bisa masuk, padahal beban sedang naik. Tentukan penanganan setiap pekerjaannya. Tidak semua kotak harus terisi.',
+ hint:'Menunggu orang yang tanggal kembalinya belum jelas bukan rencana. Bedakan pekerjaan yang butuh kemampuan dengan yang butuh wewenang.',
+ zones:[['sn','Sinta','Pernah ikut pelatihan silang PB'],['by','Bayu','Baru, sudah paham SOP entri'],['ld','Dian • Pemimpin','Jadwal rapat padat'],['wait','⏳ Tunggu Rani','Tanggal masuk belum pasti']],
+ cards:[['Rekonsiliasi PB milik Rani, tenggat lusa, ada daftar periksa','sn','Tenggat lusa terasa longgar, tetapi Rani belum pasti kembali. Sinta sudah dilatih silang.'],
+ ['Entri PB rutin milik Rani yang jatuh tempo hari ini','by','Rutin dan ber-SOP, jadi Bayu bisa menggantikan walau tenggatnya hari ini.'],
+ ['Permintaan pengecualian dari pemasok yang riwayatnya diketahui Sinta','ld','Mengetahui riwayat tidak sama dengan berwenang. Sinta memberi informasi, Pemimpin memutuskan.']]},
+{lv:3,tag:'MEKANISME SERAH TERIMA',name:'MENGGANTIKAN DAN SERAH TERIMA (B)',time:60,
+ story:'Pengganti sudah ditunjuk. Pilah mana yang wajib masuk formulir serah terima. Lebih banyak informasi belum tentu lebih baik.',
+ hint:'Apakah pengganti butuh ini untuk melanjutkan pekerjaan, dan apakah aman untuk dibagikan?',
+ zones:[['yes','✅ Wajib di Serah Terima','Masuk formulir'],['no','🚫 Tidak Dimasukkan','Di luar formulir']],
+ cards:[['Pekerjaan "selesai" yang belum dikonfirmasi penerimanya','yes','Belum dikonfirmasi berarti masih ada risiko dan tindak lanjut.'],
+ ['Janji lisan ke pemasok untuk memberi kabar hari Kamis','yes','Janji lisan tetap komitmen kerja. Kalau tidak dicatat, akan terlewat.'],
+ ['Lokasi berkas dan cara meminta akses resmi','yes','Pengganti harus bisa membuka berkas lewat jalur yang sah.'],
+ ['Kata sandi pribadi Rani agar pengganti cepat masuk sistem','no','Kata sandi pribadi tidak boleh dibagikan. Ajukan akses resmi.'],
+ ['Seluruh riwayat obrolan tim selama sebulan terakhir','no','Terlalu banyak dan menenggelamkan hal penting. Cukup ringkas poin yang relevan.'],
+ ['Daftar semua pekerjaan yang sudah ditutup tahun lalu','no','Arsip lama tidak dibutuhkan untuk melanjutkan pekerjaan berjalan.']]}
+];
+const ROCK=(()=>{try{const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');x.font='28px sans-serif';const px=ch=>{x.clearRect(0,0,40,40);x.fillText(ch,4,30);return x.getImageData(0,0,40,40).data.join()};return px('\u{1FAA8}')===px('\u{10FFFE}')?'':'\u{1FAA8}'}catch(e){return ''}})();
+const BADGES={owner:[ROCK,'Pengangkat Beban','Tingkat 1 ≥6 benar pertama'],match:['🎯','Orang Tepat','Tingkat 2 ≥6 benar pertama'],backup:['🛡️','Pahlawan Pengganti','Semua penggantian tepat'],handover:['📋','Ahli Serah Terima','Serah terima 100% lengkap'],streak:['🔥','Beruntun 5','5 jawaban benar beruntun'],speed:['⚡','Si Kilat','Selesai dengan ≥40% waktu tersisa'],clean:['🏆','Tanpa Celah PIC','Semua tahap tuntas tanpa pekerjaan tanpa PIC']};
+const PRED=[[90,'Master Operasional','👑','Luar biasa! Kamu memastikan semua pekerjaan punya pemilik, penggantian siap, dan serah terima lengkap. Operasional tetap jalan walau tim berubah.'],
+[75,'Koordinator Andal','🛡️','Kerja bagus! Kamu sudah mencapai target. Tinggal rapikan beberapa detail agar naik ke Master Operasional.'],
+[60,'Pemimpin Berkembang','🌱','Kamu di jalur yang benar, tetapi belum mencapai target. Pelajari umpan balik di bawah, lalu coba lagi. Kamu pasti bisa naik tingkat!'],
+[0,'Titik Tunggal Kegagalan','⚠️','Belum target, dan itu wajar sebagai awal belajar. Ingat: bagikan tugas, siapkan penggantian, dan lakukan serah terima. Coba lagi dan lihat bedanya!']];
+
+/* ===== AUDIO ===== */
+let AC,mute=false,bgm=null,bi=0;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume()}
+function tone(f,d,ty='sine',v=.14,t0=0){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+const sfx={pick:()=>tone(520,.07,'square',.05),ok:()=>{tone(660,.12,'triangle');tone(990,.2,'triangle',.14,.1)},no:()=>{tone(190,.25,'sawtooth',.1);tone(130,.3,'sawtooth',.09,.12)},tick:()=>tone(900,.05,'square',.05),
+badge:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.14,i*.1)),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.25,'triangle',.14,i*.12)),lose:()=>[392,330,262].forEach((f,i)=>tone(f,.3,'triangle',.12,i*.18)),start:()=>{tone(440,.1,'square',.06);tone(660,.15,'square',.06,.1)}};
+const NOTES=[392,440,523,587,659,587,523,440];
+function bgmOn(){if(bgm||!AC)return;bgm=setInterval(()=>{if(mute)return;tone(NOTES[bi%8],.3,'triangle',.03);if(bi%4===0)tone(NOTES[bi%8]/2,.5,'sine',.04);bi++},330)}
+function bgmOff(){clearInterval(bgm);bgm=null}
+$('#mu').onclick=()=>{ac();mute=!mute;$('#mu').textContent=mute?'🔇 Musik':'🔊 Musik'};
+
+/* ===== STATE ===== */
+let st={};
+function reset(){st={name:st.name||'',i:0,score:0,acc:0,bonus:0,doneN:0,streak:0,left:0,tm:null,run:false,sel:null,cards:[],log:[],res:[],badges:new Set(),clean:0}}
+reset();
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.body.scrollTop=0};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function award(id){if(st.badges.has(id))return;st.badges.add(id);sfx.badge();toast(BADGES[id][0]+' Lencana baru: '+BADGES[id][1]+'!')}
+function upd(){$('#sc').textContent=Math.max(0,st.score);const p=Math.round(st.doneN/TOTAL*100);$('#pf').style.width=p+'%';$('#pp').textContent=p+'%'}
+
+/* ===== FLOW ===== */
+$('#go1').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#err').textContent='Isi namamu dulu ya 🙂';return}ac();st.name=n;$('#hi').textContent=n;show('s1')};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go1').click()});
+$('#go2').onclick=()=>{ac();sfx.start();bgmOn();reset0();show('s2');intro(0,'')};
+function reset0(){const n=st.name;reset();st.name=n;upd()}
+function intro(i,sum){st.i=i;st.run=false;const s=S[i];$('#board').hidden=true;$('#intro').hidden=false;$('#iTag').textContent='TINGKAT '+s.lv+' • '+s.tag;$('#iTitle').textContent=s.name;$('#iSum').textContent=sum;$('#iStory').textContent=s.story+' Waktu: '+s.time+' detik.';$('#hn').textContent='👤 '+st.name+' • Tahap '+(i+1)+'/'+S.length;$('#tm').textContent='⏱ '+s.time;$('#tm').classList.remove('warn');upd();document.body.scrollTop=0}
+$('#goS').onclick=()=>{ac();sfx.start();startStage()};
+$('#hb').onclick=()=>{const h=$('#hint');h.hidden=!h.hidden};
+function startStage(){
+  const s=S[st.i];$('#intro').hidden=true;$('#board').hidden=false;$('#hint').hidden=true;$('#hint').textContent='💡 '+s.hint;$('#story').textContent=s.story;
+  st.cards=s.cards.map(c=>({t:c[0],z:c[1],f:c[2],done:false,failed:false,logged:false,first:undefined})).sort(()=>Math.random()-.5);
+  $('#zs').innerHTML='';s.zones.forEach(z=>{const d=document.createElement('div');d.className='zone';d.dataset.k=z[0];d.innerHTML='<h4></h4><small></small><div class="ch"></div>';d.children[0].textContent=z[1];d.children[1].textContent=z[2];d.onclick=()=>{if(st.sel)drop(st.sel,z[0])};$('#zs').appendChild(d)});
+  const tr=$('#tray');tr.innerHTML='';st.cards.forEach(c=>{const e=document.createElement('div');e.className='cd';e.textContent=c.t;c.el=e;bind(e,c);tr.appendChild(e)});
+  setFb('','Seret kartu ke kotak yang tepat (atau ketuk kartu, lalu ketuk kotak).');mk();
+  st.left=s.time;st.run=true;st.sel=null;tick0();clearInterval(st.tm);st.tm=setInterval(()=>{st.left--;tick0();if(st.left<=10&&st.left>0)sfx.tick();if(st.left<=0)fin()},1000);
+}
+function tick0(){const e=$('#tm');e.textContent='⏱ '+Math.max(0,st.left);e.classList.toggle('warn',st.left<=10)}
+function setFb(c,t){const f=$('#fb');f.className='fb '+c;f.textContent=t}
+function mk(){const n=st.cards.filter(c=>!c.done).length;$('#mk').innerHTML=n?'<b>Beban belum berpemilik: '+n+'</b><span>'+ROCK.repeat(Math.min(n,8))+'</span>':'<b>🎉 Semua pekerjaan sudah ada pemiliknya!</b>'}
+
+/* ===== DRAG & DROP ===== */
+function bind(el,c){
+  el.addEventListener('pointerdown',e=>{
+    if(c.done||!st.run)return;ac();const sx=e.clientX,sy=e.clientY;let g=null,moved=false;
+    const hl=ev=>{document.querySelectorAll('.zone').forEach(z=>z.classList.remove('over'));const z=document.elementFromPoint(ev.clientX,ev.clientY);const zz=z&&z.closest('.zone');if(zz)zz.classList.add('over');return zz};
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){moved=true;g=el.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);el.classList.add('drag');sfx.pick()}
+      if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';hl(ev)}};
+    const end=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',cn);if(g)g.remove();el.classList.remove('drag');document.querySelectorAll('.zone').forEach(z=>z.classList.remove('over'))};
+    const up=ev=>{const zz=moved?hl(ev):null;end();if(!moved){if(st.sel===c){st.sel=null;el.classList.remove('sel')}else{document.querySelectorAll('.cd.sel').forEach(x=>x.classList.remove('sel'));st.sel=c;el.classList.add('sel');sfx.pick()}}else if(zz)drop(c,zz.dataset.k)};
+    const cn=()=>end();
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cn);
+  });
+}
+function add(p,a=true){st.score+=p;if(a)st.acc+=p;upd()}
+function drop(c,k){
+  if(c.done||!st.run)return;const ok=c.z===k;
+  if(!c.logged){c.logged=true;c.first=ok;st.log.push({s:st.i,ok,t:c.t,f:c.f})}
+  if(ok){
+    c.done=true;st.doneN++;if(c.first){add(10);st.streak++;if(st.streak>=5)award('streak')}else add(0);
+    c.el.remove();st.sel=null;const ch=document.querySelector('.zone[data-k="'+k+'"] .ch');const d=document.createElement('div');d.className='chip';d.textContent='✓ '+c.t;ch.appendChild(d);
+    sfx.ok();setFb('ok','✅ Tepat! '+c.f);mk();upd();
+    if(st.cards.every(x=>x.done)){st.run=false;setTimeout(()=>fin(),800)}
+  }else{
+    c.failed=true;st.streak=0;add(-5);sfx.no();setFb('no','❌ Belum tepat (−5). Baca lagi kartunya dengan teliti. Penjelasan lengkap ada di akhir misi.');c.el.classList.remove('shake');void c.el.offsetWidth;c.el.classList.add('shake');c.el.classList.remove('sel');st.sel=null;
+  }
+}
+function fin(){
+  clearInterval(st.tm);if(st.fined===st.i+':'+st.doneN+':'+st.run&&false)return;st.run=false;const s=S[st.i];let ok=0,un=0;
+  st.cards.forEach(c=>{if(c.first)ok++;if(!c.done){un++;add(-8);if(!c.logged)st.log.push({s:st.i,ok:false,t:c.t,f:'Waktu habis, pekerjaan ini tanpa PIC! '+c.f})}});
+  let b=0;if(!un){b=Math.floor(st.left/2);add(b,false);st.bonus+=b;st.clean++;if(st.left>=s.time*.4)award('speed')}
+  st.res[st.i]={ok,n:st.cards.length};
+  if(st.i===0&&ok>=6)award('owner');if(st.i===1&&ok>=6)award('match');if(st.i===2&&ok===3)award('backup');if(st.i===3&&ok===6)award('handover');
+  let sum='Tahap '+(st.i+1)+' selesai: '+ok+'/'+st.cards.length+' tepat di percobaan pertama. ';
+  sum+=un?'⚠️ '+un+' pekerjaan tanpa PIC (−'+un*8+'). Beban kembali menumpuk padamu dan operasional tertahan!':'Bonus kecepatan +'+b+'.';
+  if(st.i+1<S.length)intro(st.i+1,sum);else{if(st.clean===S.length)award('clean');result()}
+}
+
+/* ===== RESULT ===== */
+function result(){
+  bgmOff();const pct=Math.max(0,Math.min(100,Math.round(st.acc/(TOTAL*10)*100)));const p=PRED.find(x=>pct>=x[0]);
+  $('#rName').textContent='Kerja bagus, '+st.name+'!';$('#rPct').textContent=pct+'%';$('#ring').style.background='conic-gradient(var(--l) '+pct+'%,#ffffff1a 0)';
+  $('#rPred').textContent=p[2]+' '+p[1];$('#rMsg').textContent=p[3];$('#rSc').textContent=Math.max(0,st.score);$('#rBn').textContent='+'+st.bonus;
+  const names=['Kepemilikan Tugas','Delegasi Efektif','Perencanaan Penggantian','Serah Terima Efektif'];
+  $('#rInd').innerHTML=names.map((n,i)=>{const r=st.res[i]||{ok:0,n:1};const v=Math.round(r.ok/r.n*100);return '<div class="ind"><b>'+n+'</b> — '+v+'%<div class="pb"><i style="width:'+v+'%"></i></div></div>'}).join('');
+  $('#rBd').innerHTML=Object.entries(BADGES).map(([k,b])=>'<div class="b'+(st.badges.has(k)?' on':'')+'"><div style="font-size:24px">'+b[0]+'</div><b>'+b[1]+'</b><br><span class="mut">'+b[2]+'</span></div>').join('');
+  $('#rLog').innerHTML=S.map((s,i)=>'<details'+(i===0?' open':'')+'><summary>Tingkat '+s.lv+' — '+s.name+'</summary>'+st.log.filter(l=>l.s===i).map(l=>'<div class="li'+(l.ok?' ok':'')+'"><b>'+(l.ok?'✅ ':'❌ ')+'</b>'+esc(l.t)+'<br><span class="mut">'+esc(l.f)+'</span></div>').join('')+'</details>').join('');
+  show('s3');pct>=75?sfx.win():sfx.lose();
+}
+const esc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+$('#toFb').onclick=()=>{ac();show('s4')};$('#bkR').onclick=()=>show('s3');
+$('#again').onclick=()=>{ac();reset0();bgmOn();show('s2');intro(0,'')};
+</script>
+</body>
+</html>
